@@ -1,0 +1,198 @@
+{
+  "entities": {
+    "Service": {
+      "title": "Service",
+      "description": "Available AC services and repairs",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "price": { "type": "number" },
+        "icon": { "type": "string" },
+        "category": { "type": "string", "enum": ["service", "repair", "installation"] }
+      },
+      "required": ["title", "price", "category"]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "User service bookings",
+      "type": "object",
+      "properties": {
+        "serviceId": { "type": "string" },
+        "serviceTitle": { "type": "string" },
+        "acType": { "type": "string", "enum": ["split", "window", "tower", "cassette"] },
+        "customerId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "customerPhone": { "type": "string" },
+        "customerAddress": { "type": "string" },
+        "technicianId": { "type": "string" },
+        "technicianName": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "confirmed", "on_the_way", "in_progress", "completed", "cancelled"] },
+        "scheduledAt": { "type": "string", "format": "date-time" },
+        "timeSlot": { "type": "string" },
+        "totalAmount": { "type": "number" },
+        "notes": { "type": "string" },
+        "paymentStatus": { "type": "string", "enum": ["unpaid", "paid", "refunded"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["serviceId", "customerId", "status", "scheduledAt", "totalAmount"]
+    },
+    "Chat": {
+      "title": "ChatMessage",
+      "description": "Messages between user/AI or user/tech",
+      "type": "object",
+      "properties": {
+        "bookingId": { "type": "string" },
+        "senderId": { "type": "string" },
+        "text": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "type": { "type": "string", "enum": ["user", "ai", "tech"] }
+      }
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "User alerts",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "read": { "type": "boolean" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      }
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Customer feedback",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "rating": { "type": "number" },
+        "comment": { "type": "string" },
+        "location": { "type": "string" },
+        "date": { "type": "string" },
+        "userId": { "type": "string" }
+      },
+      "required": ["name", "rating", "comment"]
+    },
+    "Technician": {
+      "title": "Technician",
+      "description": "Service partner profile",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "photo": { "type": "string" },
+        "rating": { "type": "number" },
+        "completedJobs": { "type": "number" },
+        "experience": { "type": "number" },
+        "specialization": { "type": "array", "items": { "type": "string" } },
+        "status": { "type": "string", "enum": ["online", "offline", "busy"] },
+        "email": { "type": "string" },
+        "walletBalance": { "type": "number" },
+        "earningsTotal": { "type": "number" },
+        "commissionRate": { "type": "number" },
+        "kycStatus": { "type": "string", "enum": ["pending", "verified", "rejected"] },
+        "phone": { "type": "string" }
+      },
+      "required": ["name", "status"]
+    },
+    "Transaction": {
+      "title": "Transaction",
+      "description": "Financial records for technicians",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "bookingId": { "type": "string" },
+        "amount": { "type": "number" },
+        "type": { "type": "string", "enum": ["earning", "withdrawal", "commission", "payment"] },
+        "status": { "type": "string", "enum": ["pending", "completed", "failed", "success"] },
+        "paymentProvider": { "type": "string", "enum": ["stripe", "razorpay", "cash"] },
+        "timestamp": { "type": "string", "format": "date-time" }
+      }
+    },
+    "PaymentConfig": {
+      "title": "Payment Configuration",
+      "description": "Provider specific keys and status",
+      "type": "object",
+      "properties": {
+        "provider": { "type": "string", "enum": ["stripe", "razorpay"] },
+        "enabled": { "type": "boolean" },
+        "publicKey": { "type": "string" },
+        "secretKey": { "type": "string" },
+        "mode": { "type": "string", "enum": ["test", "live"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "ContentConfig": {
+      "title": "Website Content",
+      "description": "Dynamic banners, images, and text",
+      "type": "object",
+      "properties": {
+        "section": { "type": "string" },
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "isActive": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "User": {
+      "title": "Application User",
+      "description": "App users and admins",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "role": { "type": "string", "enum": ["customer", "technician", "admin"] },
+        "status": { "type": "string" },
+        "isBlocked": { "type": "boolean" },
+        "phone": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "email", "role"]
+    }
+  },
+  "firestore": {
+    "content/{contentId}": {
+      "schema": "ContentConfig",
+      "description": "Dynamic website content"
+    },
+    "users/{userId}": {
+      "schema": "User",
+      "description": "System users"
+    },
+    "settings/{settingId}": {
+      "schema": "PaymentConfig",
+      "description": "Platform settings"
+    },
+    "services/{serviceId}": {
+      "schema": "Service",
+      "description": "Public list of services"
+    },
+    "bookings/{bookingId}": {
+      "schema": "Booking",
+      "description": "User bookings"
+    },
+    "reviews/{reviewId}": {
+      "schema": "Review",
+      "description": "Public reviews"
+    },
+    "notifications/{notifId}": {
+      "schema": "Notification",
+      "description": "User notifications"
+    },
+    "chats/{chatId}": {
+      "schema": "Chat",
+      "description": "Chat message history"
+    },
+    "technicians/{techId}": {
+      "schema": "Technician",
+      "description": "Technician profiles"
+    },
+    "transactions/{transId}": {
+      "schema": "Transaction",
+      "description": "Financial transaction history"
+    }
+  }
+}

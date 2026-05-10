@@ -1,0 +1,6 @@
+{
+  "name": "Zyphora Air - Premium AC Services",
+  "description": "Zyphora Air provides ultra-premium AC repair, installation and maintenance with real-time tracking, AI-powered support, and 24/7 emergency response.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["Firebase", "AI Chatbot", "Work Management", "Google Maps Platform", "Real-time Tracking"]
+}
